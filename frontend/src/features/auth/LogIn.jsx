@@ -1,4 +1,3 @@
-// frontend/src/features/auth/LogIn.jsx
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { loginUser } from './authApi';
@@ -12,7 +11,7 @@ const LogIn = () => {
   const [loading, setLoading] = useState(false);
   
   const navigate = useNavigate();
-  const { login } = useAuth(); // Access our global login function
+  const { login } = useAuth(); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,8 +20,8 @@ const LogIn = () => {
 
     try {
       const userData = await loginUser({ email, password });
-      login(userData); // Set the global state
-      navigate('/'); // Go to home page
+      login(userData); 
+      navigate('/'); 
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid email or password');
     } finally {

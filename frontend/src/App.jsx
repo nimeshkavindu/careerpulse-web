@@ -1,4 +1,3 @@
-// frontend/src/App.jsx
 import { Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './features/auth/AuthContext';
 import Home from './features/jobs/Home';
@@ -8,7 +7,7 @@ import JobDetails from './features/jobs/JobDetails';
 import SignUp from './features/auth/SignUp';
 import LogIn from './features/auth/LogIn';
 
-// A component to protect private routes
+// component to protect private routes
 const ProtectedRoute = ({ children }) => {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
@@ -18,7 +17,7 @@ const ProtectedRoute = ({ children }) => {
 // The main layout containing Nav and Footer
 const AppLayout = () => {
   const location = useLocation();
-  const { user, logout } = useAuth(); // Pull global auth state
+  const { user, logout } = useAuth(); 
 
   // Hide Nav/Footer on Login/Signup pages for a cleaner look
   const isAuthPage = location.pathname === '/login' || location.pathname === '/signup';

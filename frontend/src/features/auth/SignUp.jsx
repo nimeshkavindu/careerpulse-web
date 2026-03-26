@@ -1,4 +1,3 @@
-// frontend/src/features/auth/SignUp.jsx
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerUser } from './authApi';
@@ -10,7 +9,7 @@ const SignUp = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    accountType: 'job-seeker', // Default state
+    accountType: 'job-seeker', 
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -29,14 +28,13 @@ const SignUp = () => {
 
     setLoading(true);
     try {
-      // Send to backend (we don't need to send confirmPassword)
       await registerUser({
         fullName: formData.fullName,
         email: formData.email,
         password: formData.password,
         accountType: formData.accountType
       });
-      navigate('/'); // Redirect to home on success
+      navigate('/'); 
     } catch (err) {
       setError(err.response?.data?.message || 'An error occurred during sign up');
     } finally {

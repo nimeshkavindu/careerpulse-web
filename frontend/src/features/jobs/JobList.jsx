@@ -1,4 +1,3 @@
-// frontend/src/features/jobs/JobList.jsx
 import { useState, useEffect } from 'react';
 import { getJobs } from './jobApi';
 import { Link } from 'react-router-dom';

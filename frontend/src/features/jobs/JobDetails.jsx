@@ -1,4 +1,3 @@
-// frontend/src/features/jobs/JobDetails.jsx
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getJob, getJobs } from './jobApi';
@@ -9,11 +8,10 @@ const JobDetails = () => {
   const { user } = useAuth();
   
   const [job, setJob] = useState(null);
-  const [similarJobs, setSimilarJobs] = useState([]); // State for related jobs
+  const [similarJobs, setSimilarJobs] = useState([]); 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // UI Interactive States
   const [hasApplied, setHasApplied] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
 
@@ -21,7 +19,7 @@ const JobDetails = () => {
     const fetchJobAndRelated = async () => {
       setLoading(true);
       try {
-        // 1. Fetch the main job details
+        // Fetch the main job details
         const currentJob = await getJob(id);
         setJob(currentJob);
         
@@ -29,11 +27,9 @@ const JobDetails = () => {
         setHasApplied(false); 
         setIsSaved(false);
 
-        // 2. Fetch similar jobs based on the category!
+        // Fetch similar jobs based on the category!
         if (currentJob.category) {
-          // We pass the category to our search API
           const related = await getJobs({ category: currentJob.category });
-          // Filter out the CURRENT job from the related list, and grab just the top 2
           const filteredRelated = related.filter(j => j._id !== currentJob._id).slice(0, 2);
           setSimilarJobs(filteredRelated);
         }
@@ -45,15 +41,13 @@ const JobDetails = () => {
     };
     
     fetchJobAndRelated();
-  }, [id]); // Re-run if the user clicks a similar job and the URL ID changes
+  }, [id]); 
 
   // Handler for the Apply Button
   const handleApply = () => {
     if (job.applicationUrl) {
-      // If there's an external link, open it in a new tab
       window.open(job.applicationUrl, '_blank');
     } else {
-      // Simulate an internal 1-click apply
       setHasApplied(true);
     }
   };

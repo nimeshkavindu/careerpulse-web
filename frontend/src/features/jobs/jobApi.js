@@ -1,4 +1,3 @@
-// frontend/src/features/jobs/jobApi.js
 import axios from 'axios';
 
 const API_URL = 'http://localhost:5000/api/jobs';
@@ -13,7 +12,6 @@ export const getJobs = async (filters = {}) => {
   return response.data;
 };
 
-// ADD THIS NEW FUNCTION: Fetch a single job by ID
 export const getJob = async (id) => {
   const response = await axios.get(`${API_URL}/${id}`);
   return response.data;

@@ -1,4 +1,3 @@
-// frontend/src/features/jobs/JobsPage.jsx
 import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { getJobs } from './jobApi';
@@ -16,12 +15,10 @@ const JobsPage = () => {
     category: searchParams.get('category') ? searchParams.get('category').split(',') : []
   });
 
-  // Whenever the URL changes, fetch the new data
   useEffect(() => {
     const fetchJobs = async () => {
       setLoading(true);
       try {
-        // Pass the URL search parameters directly to the API
         const currentParams = Object.fromEntries([...searchParams]);
         const data = await getJobs(currentParams);
         setJobs(data);
@@ -39,9 +36,8 @@ const JobsPage = () => {
     setFilters(prev => {
       const currentList = prev[filterCategory];
       const updatedList = currentList.includes(value)
-        ? currentList.filter(item => item !== value) // Remove if already checked
-        : [...currentList, value]; // Add if unchecked
-      
+        ? currentList.filter(item => item !== value) 
+        : [...currentList, value]; 
       return { ...prev, [filterCategory]: updatedList };
     });
   };
@@ -114,7 +110,7 @@ const JobsPage = () => {
                     checked={filters.type.includes(type)}
                     onChange={() => {
                       handleCheckboxChange('type', type);
-                      applyFilters(); // Auto-apply on checkbox click
+                      applyFilters(); 
                     }}
                     className="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary accent-primary" 
                   />
@@ -135,7 +131,7 @@ const JobsPage = () => {
                     checked={filters.category.includes(category)}
                     onChange={() => {
                       handleCheckboxChange('category', category);
-                      applyFilters(); // Auto-apply on checkbox click
+                      applyFilters(); 
                     }}
                     className="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary accent-primary" 
                   />

@@ -1,4 +1,3 @@
-// frontend/src/features/auth/AuthContext.jsx
 import { createContext, useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { logoutUser } from './authApi';
@@ -26,7 +25,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     logoutUser();
     setUser(null);
-    navigate('/login'); // Redirect to login on logout
+    navigate('/login');
   };
 
   return (

@@ -3,7 +3,7 @@ const Job = require('../models/Job');
 const getAllJobs = async (query = {}) => {
   const dbQuery = {};
 
-  // 1. Keyword Search (Matches Title, Company, or Description)
+  // Keyword Search (Matches Title, Company, or Description)
   if (query.keyword) {
     dbQuery.$or = [
       { title: { $regex: query.keyword, $options: 'i' } }, // 'i' makes it case-insensitive
@@ -12,18 +12,18 @@ const getAllJobs = async (query = {}) => {
     ];
   }
 
-  // 2. Location Search
+  // Location Search
   if (query.location) {
     dbQuery.location = { $regex: query.location, $options: 'i' };
   }
 
-  // 3. Job Type Filter (Can accept multiple comma-separated values)
+  // Job Type Filter 
   if (query.type) {
     const typesArray = query.type.split(',');
     dbQuery.type = { $in: typesArray };
   }
 
-  // 4. Category Filter
+  // Category Filter
   if (query.category) {
     const categoriesArray = query.category.split(',');
     dbQuery.category = { $in: categoriesArray };

@@ -1,4 +1,3 @@
-// backend/src/models/Job.js
 const mongoose = require('mongoose');
 
 const jobSchema = new mongoose.Schema({
@@ -10,15 +9,15 @@ const jobSchema = new mongoose.Schema({
     enum: ['Full-Time', 'Part-Time', 'Casual', 'Contract'], 
     required: true 
   },
-  category: { type: String, required: true }, // NEW
-  salaryType: { type: String, enum: ['Fixed', 'Range'] }, // NEW
-  salaryMin: { type: String }, // NEW
-  salaryMax: { type: String }, // NEW
+  category: { type: String, required: true }, 
+  salaryType: { type: String, enum: ['Fixed', 'Range'] }, 
+  salaryMin: { type: String }, 
+  salaryMax: { type: String }, 
   description: { type: String, required: [true, 'Please add a description'] },
-  responsibilities: { type: String }, // NEW
-  qualifications: { type: String }, // NEW
-  recruiterEmail: { type: String, required: true }, // NEW
-  applicationUrl: { type: String } // NEW
+  responsibilities: { type: String },
+  qualifications: { type: String }, 
+  recruiterEmail: { type: String, required: true }, 
+  applicationUrl: { type: String }
 }, {
   timestamps: true 
 });
